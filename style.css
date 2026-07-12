@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --primary-glow: rgba(56, 189, 248, 0.4);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: #f8fafc;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 1. تأثير الإضاءة والشادو اللي بيمشي ورا الماوس (Mouse Shadow Glow) */
+.cursor-glow {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* علشان مياثرش على الضغط على الزراير */
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s;
+}
+
+/* خلفية وقسم البداية */
+.hero-section {
+  min-height: 85vh;
+  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%);
+  position: relative;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.text-light-50 {
+  color: #cbd5e1;
+}
+
+.bg-darker {
+  background-color: #0b1120;
+}
+
+/* 2. تصميم التاب/الكارت والتكبير مع تأثير الشادو (Interactive Cards) */
+.interactive-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* التأثير لما تقفي على الكارت بالماوس (Hover) */
+.interactive-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #38bdf8;
+  box-shadow: 0 20px 30px -10px var(--primary-glow), 0 0 15px rgba(56, 189, 248, 0.2) !important;
+  z-index: 10;
+}
+
+/* التأثير لما تدوسي كليك على الكارت (Active / Click) */
+.interactive-card:active, .interactive-card.active-tab {
+  transform: scale(0.98);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 35px rgba(14, 165, 233, 0.6) !important;
+  background-color: #25334d;
+}
+
+/* خط تجميلي فوق الكارت بينور مع الماوس */
+.interactive-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  transition: 0.5s;
+}
+
+.interactive-card:hover::before {
+  left: 100%;
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: #38bdf8;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* --- Media Queries للشاشات الصغيرة --- */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.2rem;
+  }
+  /* إخفاء شادو الماوس في الموبايل علشان مش عملي باللمس */
+  .cursor-glow {
+    display: none;
+  }
+}
